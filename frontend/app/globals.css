@@ -1,0 +1,551 @@
+@import "tailwindcss";
+
+:root {
+  /* === 工业赛博 · 核心色系 === */
+  /* 主背景：冷灰工业底色 */
+  --background: #e8e6e1;
+  --background-dark: #1a1d21;
+
+  /* 前景色 */
+  --foreground: #1a1d21;
+  --foreground-light: #f5f3ef;
+
+  /* 表面层级 */
+  --surface: rgba(255, 253, 250, 0.94);
+  --surface-strong: #fffdfa;
+  --surface-elevated: #ffffff;
+  --surface-dark: #25282c;
+
+  /* 边框系统 */
+  --border: rgba(26, 29, 33, 0.1);
+  --border-strong: rgba(26, 29, 33, 0.2);
+  --border-accent: rgba(200, 90, 40, 0.4);
+
+  /* === 强调色：工业琥珀/铜 === */
+  --accent: #c85a28;
+  --accent-deep: #8f3d18;
+  --accent-bright: #e06a35;
+  --accent-muted: rgba(200, 90, 40, 0.12);
+  --accent-glow: rgba(200, 90, 40, 0.35);
+
+  /* === 信号色：赛博霓虹 === */
+  --signal: #059c8d;
+  --signal-bright: #00d4b8;
+  --signal-muted: rgba(5, 156, 141, 0.12);
+  --signal-glow: rgba(5, 156, 141, 0.4);
+
+  --danger: #c9412b;
+  --danger-bright: #ff5a3d;
+  --danger-muted: rgba(201, 65, 43, 0.12);
+  --danger-glow: rgba(201, 65, 43, 0.4);
+
+  /* 辅助色 */
+  --muted: #5a6169;
+  --muted-soft: #8a9199;
+  --warning: #d4a017;
+  --warning-muted: rgba(212, 160, 23, 0.12);
+
+  /* === 阴影与景深 === */
+  --shadow: 0 4px 20px rgba(26, 29, 33, 0.06);
+  --shadow-md: 0 8px 32px rgba(26, 29, 33, 0.08);
+  --shadow-lg: 0 16px 48px rgba(26, 29, 33, 0.1);
+  --shadow-xl: 0 24px 64px rgba(26, 29, 33, 0.12);
+
+  /* 强调阴影 */
+  --shadow-accent: 0 8px 32px rgba(200, 90, 40, 0.2);
+  --shadow-signal: 0 8px 32px rgba(5, 156, 141, 0.25);
+  --shadow-danger: 0 8px 32px rgba(201, 65, 43, 0.25);
+
+  /* === 动效曲线 === */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-dramatic: cubic-bezier(0.87, 0, 0.13, 1);
+
+  /* === 尺寸与间距 === */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-dark: var(--background-dark);
+  --color-foreground: var(--foreground);
+  --color-foreground-light: var(--foreground-light);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-dark: var(--surface-dark);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-accent: var(--border-accent);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-glow: var(--accent-glow);
+  --color-signal: var(--signal);
+  --color-signal-bright: var(--signal-bright);
+  --color-signal-muted: var(--signal-muted);
+  --color-signal-glow: var(--signal-glow);
+  --color-danger: var(--danger);
+  --color-danger-bright: var(--danger-bright);
+  --color-danger-muted: var(--danger-muted);
+  --color-danger-glow: var(--danger-glow);
+  --color-muted: var(--muted);
+  --color-muted-soft: var(--muted-soft);
+  --color-warning: var(--warning);
+  --color-warning-muted: var(--warning-muted);
+  --color-ink: var(--foreground);
+  --font-sans: var(--font-display), system-ui, sans-serif;
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* === 工业风背景纹理 === */
+.bg-industrial {
+  position: relative;
+}
+
+.bg-industrial::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    /* 主渐变 */ linear-gradient(180deg, var(--background) 0%, #e0ddd7 100%),
+    /* 顶部琥珀辉光 */ radial-gradient(ellipse 140% 100% at 15% 0%, rgba(200, 90, 40, 0.08) 0%, transparent 55%),
+    /* 右侧信号辉光 */ radial-gradient(ellipse 100% 80% at 95% 20%, rgba(5, 156, 141, 0.06) 0%, transparent 50%),
+    /* 底部深色渐变 */ radial-gradient(ellipse 120% 60% at 50% 100%, rgba(26, 29, 33, 0.03) 0%, transparent 50%);
+}
+
+/* 微网格纹理 */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+  background-image:
+    linear-gradient(rgba(26, 29, 33, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 29, 33, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+
+/* 噪点纹理 */
+.bg-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* === 导航：赛博工业风格 === */
+.nav-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--surface);
+  border-radius: var(--radius-full);
+  padding: 0.65rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+  transition: all 0.3s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(200, 90, 40, 0.1) 100%);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.nav-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.nav-chip:hover::before {
+  opacity: 1;
+}
+
+.nav-chip[data-active="true"] {
+  background: var(--accent-muted);
+  border-color: var(--border-accent);
+  color: var(--accent-deep);
+  box-shadow:
+    0 0 0 1px rgba(200, 90, 40, 0.15),
+    0 4px 16px rgba(200, 90, 40, 0.15);
+}
+
+.nav-chip[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20%;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px 2px 0 0;
+}
+
+/* === 数据网格布局 === */
+.data-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .data-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  }
+}
+
+/* === 卡片增强 === */
+.card-hover {
+  transition: all 0.4s var(--ease-out);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-glow-accent {
+  position: relative;
+}
+
+.card-glow-accent::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(200, 90, 40, 0.3), transparent 50%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.card-glow-accent:hover::before {
+  opacity: 1;
+}
+
+/* === 入场动效 === */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(200, 90, 40, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px 4px rgba(200, 90, 40, 0.15);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.animate-in {
+  animation: fade-in-up 0.6s var(--ease-out) both;
+}
+
+.animate-in-scale {
+  animation: fade-in-scale 0.5s var(--ease-out) both;
+}
+
+.animate-in-right {
+  animation: slide-in-right 0.5s var(--ease-out) both;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-in-delay-1 { animation-delay: 0.08s; }
+.animate-in-delay-2 { animation-delay: 0.16s; }
+.animate-in-delay-3 { animation-delay: 0.24s; }
+.animate-in-delay-4 { animation-delay: 0.32s; }
+.animate-in-delay-5 { animation-delay: 0.4s; }
+
+/* === 状态指示器 === */
+.status-indicator {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.status-indicator::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-indicator.pulse::before {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+/* === 结果展示增强 === */
+.result-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 100%);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.result-card:hover::before {
+  opacity: 1;
+}
+
+.result-card.pass::before {
+  background: linear-gradient(90deg, var(--signal) 0%, var(--signal-bright) 100%);
+  opacity: 1;
+}
+
+.result-card.fail::before {
+  background: linear-gradient(90deg, var(--danger) 0%, var(--danger-bright) 100%);
+  opacity: 1;
+}
+
+/* === 上传区域 === */
+.upload-zone {
+  position: relative;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition: all 0.3s var(--ease-out);
+  overflow: hidden;
+}
+
+.upload-zone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200, 90, 40, 0.05) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+
+.upload-zone:hover {
+  border-color: var(--accent);
+  background: var(--surface-strong);
+}
+
+.upload-zone:hover::before {
+  opacity: 1;
+}
+
+.upload-zone.drag-over {
+  border-color: var(--accent-bright);
+  background: var(--accent-muted);
+  transform: scale(1.01);
+}
+
+/* === 按钮增强 === */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%) rotate(45deg);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.btn-shine:hover::after {
+  transform: translateX(100%) rotate(45deg);
+}
+
+/* === 列表项悬停效果 === */
+.list-item-interactive {
+  transition: all 0.25s var(--ease-out);
+  border-left: 3px solid transparent;
+}
+
+.list-item-interactive:hover {
+  background: var(--surface-strong);
+  border-left-color: var(--accent);
+  padding-left: calc(1rem + 3px);
+}
+
+.list-item-interactive.active {
+  background: var(--accent-muted);
+  border-left-color: var(--accent);
+}
+
+/* === 数据标签 === */
+.data-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* === 扫描线效果（可选装饰） === */
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(200, 90, 40, 0.3), transparent);
+  animation: scan-line 4s linear infinite;
+  pointer-events: none;
+}
+
+/* === 滚动条美化 === */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-soft);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* === 聚焦状态 === */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* === 选择文本 === */
+::selection {
+  background: var(--accent-muted);
+  color: var(--accent-deep);
+}
+
+/* === sr-only: 屏幕阅读器可见，视觉隐藏 === */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

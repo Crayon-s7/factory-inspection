@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/coverage/
+frontend/lib/api/openapi.json
+backend/data/
+*.pyc
+*.pyo
+*.sqlite3
+*.db
+*.egg-info/
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+frontend/.env.local
+backend/.env
